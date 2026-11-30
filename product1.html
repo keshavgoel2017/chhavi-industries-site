@@ -3,259 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Water-Based Inks</title>
+<title>Water-Based Inks | Chhavi Industries</title>
+<meta name="description" content="Explore Chhavi Industries water-based printing inks for PP non-woven bags, corrugated boxes, paper, tissue, tape and paper bags.">
 
 <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; font-family: Arial, sans-serif; }
+body { color: #fff; overflow-x: hidden; background: #fff; }
 
-/* RESET */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-/* BODY */
-body, html {
-  font-family: Arial, sans-serif;
-  color: white;
-  overflow-x: hidden;
-  background: #ffffff;
-}
-
-/* HEADER */
 .header {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  height: 60px;
-  background: rgba(0,0,0,0.7);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 15px;
-  z-index: 1000;
+  position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+  background: rgba(0,0,0,.70); display: flex; align-items: center;
+  justify-content: space-between; padding: 0 15px; z-index: 1001;
 }
+.left-controls { display: flex; align-items: center; gap: 15px; }
+.menu-btn, .back-btn { color: #fff; cursor: pointer; user-select: none; }
+.menu-btn { font-size: 28px; line-height: 1; }
+.back-btn { font-size: 17px; text-decoration: none; }
+.logo-container { display: flex; align-items: center; justify-content: flex-end; max-width: 40%; }
+.logo { height: 40px; max-width: 140px; object-fit: contain; }
 
-/* LEFT SIDE */
-.left-controls {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-/* MENU BUTTON */
-.menu-btn {
-  font-size: 26px;
-  cursor: pointer;
-  color: white;
-}
-
-/* BACK BUTTON */
-.back-btn {
-  font-size: 18px;
-  cursor: pointer;
-  color: white;
-}
-
-/* LOGO */
-.logo-container {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  max-width: 40%;
-}
-
-.logo {
-  height: 40px;
-  max-width: 120px;
-  object-fit: contain;
-}
-
-/* SIDEBAR MENU */
 .sidebar {
-  position: fixed;
-  left: -250px;
-  top: 0;
-  width: 250px;
-  height: 100%;
-  background: #0b3d91;
-  padding-top: 60px;
-  transition: 0.3s;
-  z-index: 999;
+  position: fixed; left: -260px; top: 0; width: 260px; height: 100%;
+  background: #0b1c3d; padding-top: 70px; transition: left .3s;
+  z-index: 1002; box-shadow: 5px 0 18px rgba(0,0,0,.25);
 }
-
 .sidebar a {
-  display: block;
-  padding: 15px;
-  color: white;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255,255,255,0.2);
-  font-size: 18px;
+  display: block; padding: 15px 18px; color: #fff; text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,.14); font-size: 17px;
+}
+.sidebar a:hover { background: #1e3a8a; }
+
+.overlay {
+  position: fixed; inset: 0; display: none;
+  background: rgba(0,0,0,.5); z-index: 1000;
 }
 
-.sidebar a:hover {
-  background: rgba(255,255,255,0.2);
-}
-
-/* MAIN SECTION */
 .main {
   min-height: 100vh;
-  background: url("images/banner3.jpeg") no-repeat center center/cover;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 80px 20px 20px; /* space for fixed header */
-  box-sizing: border-box;
+  background: url("images/banner3.jpeg") no-repeat center center / cover;
+  display: flex; justify-content: center; align-items: center;
+  padding: 90px 20px 30px; position: relative;
+}
+.main::before {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(0,0,0,.55);
 }
 
-/* CONTENT BOX */
+.content {
+  position: relative; z-index: 1; width: 100%;
+  display: flex; flex-direction: column; align-items: center;
+}
+
 .content-box {
-  background: rgba(240, 240, 240, 0.95); /* light gray */
-  color: #0000ff; /* blue text */
-  padding: 30px;
-  max-width: 800px;
+  background: rgba(240,240,240,.96); color: #0b3d91;
+  padding: 30px; max-width: 850px; width: 100%;
+  border-radius: 10px; text-align: left;
+  box-shadow: 0 4px 16px rgba(0,0,0,.28);
+}
+
+h1, h2 { text-align: center; }
+.content-box h1 { font-size: 29px; margin-bottom: 18px; }
+.content-box h2 { font-size: 21px; margin: 20px 0 10px; text-align: left; }
+.content-box p { line-height: 1.65; font-size: 17px; margin-bottom: 13px; color: #173b78; }
+
+/* Product buttons: centered on desktop and mobile */
+.product-list {
   width: 100%;
-  border-radius: 10px;
-  text-align: left;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
-.content-box h2 {
-  margin-top: 0;
+.product-btn, .action-btn {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 15px 18px;
+  border: 0;
+  border-radius: 30px;
+  cursor: pointer;
   text-align: center;
-  font-size: 28px;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+  box-shadow: 0 6px 18px rgba(0,0,0,.4);
+  transition: transform .25s, background .25s;
 }
 
-.content-box p {
-  margin-bottom: 15px;
-  line-height: 1.6;
-  font-size: 18px;
+.product-btn:hover, .action-btn:hover {
+  transform: translateY(-4px) scale(1.025);
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
 }
 
-/* MOBILE RESPONSIVE */
+.product-image {
+  display: block; width: 100%; max-height: 360px;
+  object-fit: cover; border-radius: 8px;
+  margin: 0 auto 20px; background: #d9e2f2;
+}
+.detail-list { padding-left: 22px; margin: 8px 0 18px; color: #173b78; }
+.detail-list li { margin: 8px 0; line-height: 1.5; }
+.button-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+.button-row .action-btn { width: auto; min-width: 210px; margin: 0; }
+.small-note { font-size: 14px !important; color: #444 !important; }
+
 @media (max-width: 768px) {
-  .main {
-    min-height: auto;
-    padding: 100px 15px 20px;
-  }
-
-  .content-box {
-    max-width: 95%;
-    padding: 20px;
-    font-size: 16px;
-    border-radius: 8px;
-  }
-
-  .content-box h2 {
-    font-size: 24px;
-  }
-
-  .menu-btn {
-    font-size: 30px;
-  }
-
-  .back-btn {
-    font-size: 20px;
-  }
-
-  .logo {
-    height: 35px;
-  }
+  .main { min-height: 100vh; padding: 100px 15px 25px; }
+  .content-box { max-width: 100%; padding: 21px; }
+  .content-box h1 { font-size: 24px; }
+  .content-box p { font-size: 16px; }
+  .menu-btn { font-size: 30px; }
+  .back-btn { font-size: 16px; }
+  .logo { height: 35px; max-width: 115px; }
+  .product-btn { font-size: 16px; padding: 14px; }
 }
 
-@media (max-width: 480px) {
-  .content-box h2 {
-    font-size: 22px;
-  }
-
-  .content-box p {
-    font-size: 15px;
-  }
+@media (max-width: 420px) {
+  .left-controls { gap: 11px; }
+  .back-btn { font-size: 15px; }
+  .content-box { padding: 17px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-<div class="header">
+<header class="header">
   <div class="left-controls">
-    <div class="menu-btn" onclick="toggleMenu()">☰</div>
-    <div class="back-btn" onclick="goBack()">← Back</div>
+    <button class="menu-btn" type="button" aria-label="Open menu" onclick="openMenu()">☰</button>
+    <a class="back-btn" href="products.html">← Back</a>
   </div>
+  <a class="logo-container" href="index.html" aria-label="Chhavi Industries home">
+    <img src="images/logo.png" class="logo" alt="Chhavi Industries logo">
+  </a>
+</header>
 
-  <div class="logo-container">
-    <img src="images/logo.png" class="logo" alt="Logo">
-  </div>
-</div>
-
-<!-- SIDEBAR -->
-<div class="sidebar" id="sidebar">
+<nav class="sidebar" id="sidebar" aria-label="Main navigation">
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="products.html">Products</a>
   <a href="industries.html">Industries</a>
   <a href="contact.html">Contact</a>
-</div>
+</nav>
 
-<!-- MAIN -->
-<div class="main">
-  <div class="content-box">
-    <h2>Water-Based Inks</h2>
-
-    <p>
-      Water-based inks are eco-friendly inks that use water as the primary
-      solvent instead of harmful chemicals. They are ideal for printing on a variety
-      of surfaces, including paper, textiles, and packaging materials.
-    </p>
-
-    <p>
-      ✅Eco-Friendly & Safe: Water-based inks are free from harmful solvents 
-      and volatile organic compounds (VOCs), making them safe for both users and the environment.
-    </p>
-
-    <p>
-      ✅Vibrant & Long-Lasting Colors: These inks provide bright, rich, and consistent colors that resist fading over time.
-    </p>
-
-    <p>
-      ✅Versatile Application: Suitable for a wide range of surfaces such as paper, cardboard, fabric, and specialty substrates.
-    </p>
-
-    <p>
-      ✅Easy Cleanup: Being water-soluble, they are easy to clean from printing equipment without harsh chemicals.
-    </p>
-
-    <p>
-      ✅Smooth Finish: They create a smooth, uniform finish that enhances the quality and look of printed materials.
-    </p>
-
-    <p>
-      ✅Applications: Water-based inks are widely used in industries such as:
-      Packaging and labeling, Textile printing, Commercial and art printing, Educational and promotional materials
-    </p>
-
-    <p>
-      Why Choose Our Water-Based Inks: At Chhavi Industries, our water-based inks are formulated for superior
-      performance, high consistency, and environmentally responsible printing solutions. Whether you need inks
-      for commercial printing or specialty projects, our products deliver excellent quality and sustainability.
-    </p>
-
-  </div>
-</div>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
 
 <script>
-/* MENU TOGGLE */
-function toggleMenu() {
-  const sidebar = document.getElementById("sidebar");
-  sidebar.style.left = (sidebar.style.left === "0px") ? "-250px" : "0px";
+function openMenu() {
+  document.getElementById("sidebar").style.left = "0";
+  document.getElementById("overlay").style.display = "block";
 }
-
-/* BACK BUTTON */
-function goBack() {
-  window.location.href = "products.html";
+function closeMenu() {
+  document.getElementById("sidebar").style.left = "-260px";
+  document.getElementById("overlay").style.display = "none";
 }
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeMenu();
+});
 </script>
+
+<main class="main">
+  <section class="content">
+    <div class="content-box">
+      <h1>Water-Based Inks</h1>
+      <p>Explore our water-based printing ink categories by application. Select a product below to view its application image and details.</p>
+
+      <div class="product-list">
+        <a class="product-btn" href="wb-pp-nonwoven.html">PP Non-Woven Bag Printing Ink</a>
+        <a class="product-btn" href="wb-corrugated.html">Corrugated Box Printing Ink</a>
+        <a class="product-btn" href="wb-paper.html">Paper Cup Printing Ink</a>
+        <a class="product-btn" href="wb-tissue.html">Tissue Paper Printing Ink</a>
+        <a class="product-btn" href="wb-tape.html">Tape Printing Ink</a>
+        <a class="product-btn" href="wb-paper-bag.html">Paper Bag Printing Ink</a>
+      </div>
+
+      <p class="small-note" style="text-align:center;margin-top:18px;">For product selection and substrate compatibility, contact Chhavi Industries.</p>
+    </div>
+  </section>
+</main>
 
 </body>
 </html>
