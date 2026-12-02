@@ -1,36 +1,90 @@
-function openMenu() {
-  function openMenu() {
-  let menu = document.getElementById("menu");
-  if(menu.style.left === "0px") {
-    menu.style.left = "-250px";
-  } else {
-    menu.style.left = "0px";
+/* Chhavi Industries — shared behaviour */
+(function () {
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    var setOpen = function (open) {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
   }
-}
-/* SLIDER */
-let slides = document.querySelectorAll(".slide");
-let index = 0;
 
-function closeMenu() {
-  const menu = document.getElementById("menu");
-  menu.style.left = "-250px"; // hide menu
-}
+  /* scroll reveal */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
 
-setInterval(() => {
-  if(slides.length > 0){
-    slides[index].classList.remove("active");
-    index = (index + 1) % slides.length;
-    slides[index].classList.add("active");
+  /* enquiry form -> WhatsApp / email (no backend needed) */
+  var form = document.getElementById('enquiry-form');
+  if (form) {
+    var WA = '918572025077', MAIL = 'info@chhaviindustries.com';
+    var params = new URLSearchParams(location.search);
+    if (params.get('product')) {
+      var sel = form.elements['product'];
+      if (sel) {
+        var val = params.get('product'), found = false;
+        Array.prototype.forEach.call(sel.options, function (o) { if (o.value === val) { sel.value = val; found = true; } });
+        if (!found) { var o = new Option(val, val, true, true); sel.add(o); }
+      }
+    }
+    var build = function () {
+      var g = function (n) { return (form.elements[n].value || '').trim(); };
+      return [
+        'Hello Chhavi Industries, I would like to enquire about your inks.',
+        '',
+        'Name: ' + g('name'),
+        'Company: ' + g('company'),
+        'Phone: ' + g('phone'),
+        'Product / application: ' + g('product'),
+        'Printing process: ' + g('process'),
+        'Message: ' + g('message')
+      ].join('\n');
+    };
+    var valid = function () {
+      if (!form.elements['name'].value.trim() || !form.elements['phone'].value.trim()) {
+        form.reportValidity(); return false;
+      }
+      return true;
+    };
+    document.getElementById('send-wa').addEventListener('click', function () {
+      if (!valid()) return;
+      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(build()), '_blank', 'noopener');
+    });
+    document.getElementById('send-mail').addEventListener('click', function () {
+      if (!valid()) return;
+      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Ink enquiry – ' + form.elements['product'].value) + '&body=' + encodeURIComponent(build());
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
   }
-}, 4000);
+})();
 
-<script>
-function toggleMenu() {
-  let menu = document.getElementById("sideMenu");
-  if (menu.style.left === "0px") {
-    menu.style.left = "-250px";
-  } else {
-    menu.style.left = "0px";
-  }
-}
-</script>
+/* product image galleries (auto-advance, arrows, dots) */
+(function () {
+  document.querySelectorAll('[data-gallery]').forEach(function (g) {
+    var slides = g.querySelectorAll('.slide'), dots = g.querySelectorAll('.dot'), i = 0, timer;
+    if (slides.length < 2) return;
+    function show(n) {
+      slides[i].classList.remove('active'); if (dots[i]) dots[i].classList.remove('on');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('active'); if (dots[i]) dots[i].classList.add('on');
+    }
+    function start() { stop(); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show(i + 1); }, 4500); }
+    function stop() { clearInterval(timer); }
+    g.querySelector('.g-prev').addEventListener('click', function () { show(i - 1); start(); });
+    g.querySelector('.g-next').addEventListener('click', function () { show(i + 1); start(); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); start(); }); });
+    g.addEventListener('mouseenter', stop); g.addEventListener('mouseleave', start);
+    start();
+  });
+})();

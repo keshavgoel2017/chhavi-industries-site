@@ -2,261 +2,124 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Industries We Serve - Chhavi Industries</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<style>
-/* GENERAL STYLES */
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f4f4;
-  color: #333;
-}
-
-/* HEADER */
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 20px;
-  background: #0a3d62;
-  color: white;
-  position: fixed;
-  width: 100%;
-  top: 0;
-  z-index: 9999;
-  box-sizing: border-box;
-}
-
-.menu-icon {
-  font-size: 28px;
-  cursor: pointer;
-  user-select: none;
-}
-
-.logo img {
-  height: 40px;
-  max-width: 120px;
-  object-fit: contain;
-}
-
-/* SIDE MENU */
-.side-menu {
-  position: fixed;
-  top: 0;
-  left: -250px;
-  width: 250px;
-  height: 100%;
-  background: #0a3d62;
-  padding-top: 60px;
-  transition: left 0.3s ease;
-  z-index: 10000;
-}
-
-.side-menu.open {
-  left: 0;
-}
-
-.side-menu a {
-  display: block;
-  color: white;
-  padding: 15px 20px;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-
-.side-menu a:hover {
-  background: rgba(255,255,255,0.1);
-}
-
-/* MAIN CONTENT */
-.content {
-  margin-top: 80px;
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 20px;
-  text-align: center;
-}
-
-/* SLIDER */
-.slider {
-  position: relative;
-  width: 100%;
-  max-width: 400px;
-  margin: 20px auto;
-  overflow: hidden;
-  border-radius: 10px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-}
-
-.slide {
-  display: none;
-  position: relative;
-}
-
-.slide img {
-  width: 100%;
-  display: block;
-  object-fit: cover;
-}
-
-/* TEXT STRIP */
-.slide-text {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  background: #007bff;
-  color: white;
-  text-align: center;
-  padding: 15px 10px;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.slide.active {
-  display: block;
-}
-
-/* ARROWS */
-.prev, .next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 28px;
-  background: rgba(0,0,0,0.5);
-  color: white;
-  padding: 10px 15px;
-  cursor: pointer;
-  border-radius: 50%;
-  user-select: none;
-  z-index: 10;
-}
-
-.prev { left: 10px; }
-.next { right: 10px; }
-
-.prev:hover, .next:hover {
-  background: rgba(0,0,0,0.8);
-}
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .slide-text {
-    font-size: 16px;
-    padding: 10px;
-  }
-}
-</style>
-</head>
-<body>
-
-<!-- HEADER -->
-<div class="header">
-  <div class="menu-icon" onclick="toggleMenu()">☰</div>
-  <div class="logo">
-    <img src="images/logo.png" alt="Logo">
-  </div>
-</div>
-
-<!-- SIDE MENU -->
-<div id="menu" class="side-menu">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="products.html">Products</a>
-  <a href="industries.html">Industries</a>
-  <a href="contact.html">Contact</a>
-</div>
-
-<!-- MAIN -->
-<div class="content">
-  <h1>Industries We Serve</h1>
-
-  <div class="slider">
-
-    <!-- SLIDES -->
-    <div class="slide active">
-      <img src="images/banner11.jpg">
-      <div class="slide-text">Corrugated box & Paper Industries</div>
-    </div>
-
-    <div class="slide">
-      <img src="images/banner13.jpg">
-      <div class="slide-text">Paper Cup Industries & Other Paper ind.</div>
-    </div>
-
-    <div class="slide">
-      <img src="images/banner12.webp">
-      <div class="slide-text">Label Packaging, Printed Labels</div>
-    </div>
-
-    <div class="slide">
-      <img src="images/banner14.jpg">
-      <div class="slide-text">PP Spun Bond Fabric Industries</div>
-    </div>
-
-    <!-- ARROWS -->
-    <div class="prev" onclick="changeSlide(-1)">❮</div>
-    <div class="next" onclick="changeSlide(1)">❯</div>
-
-  </div>
-</div>
-
-<script>
-// MENU
-function toggleMenu() {
-  document.getElementById("menu").classList.toggle("open");
-}
-
-// CLOSE MENU
-document.addEventListener("click", function(event) {
-  const menu = document.getElementById("menu");
-  const btn = document.querySelector(".menu-icon");
-
-  if (menu.classList.contains("open") &&
-      !menu.contains(event.target) &&
-      !btn.contains(event.target)) {
-    menu.classList.remove("open");
-  }
-});
-
-// SLIDER
-let slides = document.querySelectorAll('.slide');
-let currentSlide = 0;
-
-function showSlide(index) {
-  slides.forEach((slide, i) => {
-    slide.classList.remove('active');
-    if(i === index) slide.classList.add('active');
-  });
-}
-
-// AUTO SLIDE
-let slideInterval = setInterval(nextAutoSlide, 5000);
-
-function nextAutoSlide() {
-  currentSlide = (currentSlide + 1) % slides.length;
-  showSlide(currentSlide);
-}
-
-// BUTTON CONTROL
-function changeSlide(direction) {
-  clearInterval(slideInterval);
-
-  currentSlide += direction;
-
-  if (currentSlide < 0) {
-    currentSlide = slides.length - 1;
-  } else if (currentSlide >= slides.length) {
-    currentSlide = 0;
-  }
-
-  showSlide(currentSlide);
-
-  slideInterval = setInterval(nextAutoSlide, 5000);
+<title>Industries We Serve | Chhavi Industries</title>
+<meta name="description" content="Chhavi Industries supplies printing inks to corrugated box, paper, paper cup, label and flexible packaging, and PP spunbond fabric industries.">
+<link rel="canonical" href="https://www.chhaviindustries.com/industries.html">
+<meta name="theme-color" content="#0a2540">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chhavi Industries">
+<meta property="og:title" content="Industries We Serve | Chhavi Industries">
+<meta property="og:description" content="Chhavi Industries supplies printing inks to corrugated box, paper, paper cup, label and flexible packaging, and PP spunbond fabric industries.">
+<meta property="og:url" content="https://www.chhaviindustries.com/industries.html">
+<meta property="og:image" content="https://www.chhaviindustries.com/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"Chhavi Industries",
+  "url":"https://www.chhaviindustries.com/",
+  "logo":"https://www.chhaviindustries.com/images/logo.png",
+  "email":"info@chhaviindustries.com",
+  "telephone":"+918572025077",
+  "description":"Manufacturer and supplier of water-based and solvent-based printing inks.",
+  "address":{"@type":"PostalAddress","streetAddress":"Desh Raj Colony","addressLocality":"Panipat","addressRegion":"Haryana","postalCode":"132103","addressCountry":"IN"}
 }
 </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Chhavi Industries – home">
+      <img src="images/logo.png" alt="Chhavi Industries logo" width="54" height="44">
+      <span>CHHAVI<small>Industries</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="products.html">Products</a><a href="industries.html" aria-current="page">Industries</a><a href="contact.html">Contact</a>
+      <a class="nav-cta" href="contact.html">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+<section class="page-hero" style="--hero-img:url('images/banner2.jpg');padding:0">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> &rsaquo; Industries</div>
+    <h1>Industries We Serve</h1>
+    <p>Printing inks for textile, packaging, printing and industrial applications.</p>
+  </div>
+</section>
+<main id="main">
+<section>
+  <div class="container">
+    <div class="grid g4"><div class="card ind-card reveal"><div class="img"><img src="images/corrugated-1.jpg" alt="Corrugated Box and Paper Industries" loading="lazy"></div><div class="body"><h3>Corrugated Box &amp; Paper Industries</h3><p>Printing on corrugated cartons, kraft liners and paper packaging.</p></div></div><div class="card ind-card reveal"><div class="img"><img src="images/paper-cup-1.jpg" alt="Paper Cup and Other Paper Industries" loading="lazy"></div><div class="body"><h3>Paper Cup &amp; Other Paper Industries</h3><p>Inks for paper cups and paper-based products.</p></div></div><div class="card ind-card reveal"><div class="img"><img src="images/banner12.webp" alt="Label Packaging and Printed Labels" loading="lazy"></div><div class="body"><h3>Label Packaging &amp; Printed Labels</h3><p>Printed labels and flexible packaging.</p></div></div><div class="card ind-card reveal"><div class="img"><img src="images/nonwoven-1.jpg" alt="PP Spunbond Fabric Industries" loading="lazy"></div><div class="body"><h3>PP Spunbond Fabric Industries</h3><p>Non-woven fabric and PP bag printing.</p></div></div></div>
+    <div class="note reveal" style="max-width:760px;margin:36px auto 0;text-align:center">Don't see your industry? We also work on custom formulations — tell us about your application.</div>
+  </div>
+</section>
+<section class="cta">
+  <div class="container reveal">
+    <h2>Printing for a different industry?</h2>
+    <p>Share your substrate and process and we will let you know how we can help.</p>
+    <div class="btn-row">
+      <a class="btn btn-light" href="contact.html">Request a Quote</a>
+      <a class="btn btn-ghost" href="tel:+918572025077">Call +91-8572025077</a>
+    </div>
+  </div>
+</section>
 
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="Chhavi Industries logo" width="68" height="56" loading="lazy">
+        <p>Manufacturer and supplier of water-based and solvent-based printing inks for packaging, paper, non-woven and industrial applications.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="product1.html">Water-Based Inks</a></li>
+          <li><a href="product2.html">Solvent-Based Inks</a></li>
+          <li><a href="reducer.html">Reducer</a></li>
+          <li><a href="solvents.html">Solvents</a></li>
+          <li><a href="plaster.html">Plaster</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Desh Raj Colony, Panipat, Haryana - 132103</li>
+          <li><a href="tel:+918572025077">+91-8572025077</a></li>
+          <li><a href="mailto:info@chhaviindustries.com">info@chhaviindustries.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="yr">2026</span> Chhavi Industries. All rights reserved.</div>
+  </div>
+</footer>
+<div class="fab" aria-label="Quick contact">
+  <a class="wa" href="https://wa.me/918572025077?text=Hello%20Chhavi%20Industries%2C%20I%20would%20like%20to%20enquire%20about%20your%20inks." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">&#128172;</a>
+  <a class="call" href="tel:+918572025077" aria-label="Call Chhavi Industries">&#128222;</a>
+</div>
+<script src="script.js" defer></script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>
