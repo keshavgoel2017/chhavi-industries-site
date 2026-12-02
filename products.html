@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Water-Based Inks</title>
+<title>Our Products | Chhavi Industries</title>
 
 <style>
 body {
@@ -74,9 +74,9 @@ body {
   z-index: 999;
 }
 
-/* BANNER FIX */
+/* BANNER */
 .banner {
-  height: 100vh;
+  min-height: 100vh;
   background-image: url('images/banner3.jpeg');
   background-size: cover;
   background-position: center;
@@ -97,24 +97,27 @@ body {
 .content {
   position: relative;
   z-index: 2;
-  height: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   color: white;
   text-align: center;
+  padding: 85px 15px 30px;
+  box-sizing: border-box;
 }
 
 .content h1 {
-  margin-bottom: 30px;
+  margin-bottom: 25px;
   font-size: 32px;
 }
 
 /* BUTTONS */
 .btn {
   width: 280px;
-  margin: 12px;
+  max-width: 90%;
+  margin: 10px;
   padding: 15px;
   font-size: 17px;
   border: none;
@@ -131,6 +134,23 @@ body {
   transform: translateY(-5px) scale(1.05);
   background: linear-gradient(135deg, #1e3a8a, #2563eb);
 }
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+  .content h1 {
+    font-size: 27px;
+  }
+
+  .btn {
+    width: 260px;
+    font-size: 16px;
+  }
+
+  .logo img {
+    height: 38px;
+    max-width: 120px;
+  }
+}
 </style>
 </head>
 
@@ -138,11 +158,13 @@ body {
 
 <!-- HEADER -->
 <div class="header">
+
   <div class="menu-btn" onclick="openMenu()">☰</div>
 
   <div class="logo">
-    <img src="images/logo.png" alt="Logo">
+    <img src="images/logo.png" alt="Chhavi Industries Logo">
   </div>
+
 </div>
 
 <!-- SIDEBAR -->
@@ -158,7 +180,9 @@ body {
 
 <!-- BANNER -->
 <div class="banner">
+
   <div class="content">
+
     <h1>Our Products</h1>
 
     <button class="btn" onclick="openPage('product1.html')">
@@ -169,11 +193,25 @@ body {
       Solvent Based Inks
     </button>
 
+    <button class="btn" onclick="openPage('reducer.html')">
+      Reducer
+    </button>
+
+    <button class="btn" onclick="openPage('solvents.html')">
+      Solvents
+    </button>
+
+    <button class="btn" onclick="openPage('plaster.html')">
+      Plaster
+    </button>
+
   </div>
+
 </div>
 
-<!-- JS -->
+<!-- JAVASCRIPT -->
 <script>
+
 function openMenu() {
   document.getElementById("sidebar").style.left = "0";
   document.getElementById("overlay").style.display = "block";
@@ -187,6 +225,11 @@ function closeMenu() {
 function openPage(page) {
   window.location.href = page;
 }
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeMenu();
+});
+
 </script>
 
 </body>
