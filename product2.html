@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Water-Based Inks</title>
+
+<title>Poly Ink | Chhavi Industries</title>
+
+<meta name="description" content="Premium quality polyamide-based solvent inks by Chhavi Industries for PP woven sacks, BOPP, HDPE and synthetic substrates.">
 
 <style>
-
-/* RESET */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* BODY */
-body, html {
+html, body {
   font-family: Arial, sans-serif;
-  color: white;
+  color: #222;
   overflow-x: hidden;
-  background: #ffffff;
+  background: #fff;
 }
 
 /* HEADER */
@@ -28,7 +28,7 @@ body, html {
   top: 0;
   width: 100%;
   height: 60px;
-  background: rgba(0,0,0,0.7);
+  background: rgba(0,0,0,0.85);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,25 +36,27 @@ body, html {
   z-index: 1000;
 }
 
-/* LEFT SIDE */
 .left-controls {
   display: flex;
   align-items: center;
   gap: 15px;
 }
 
-/* MENU BUTTON */
 .menu-btn {
-  font-size: 26px;
+  font-size: 28px;
   cursor: pointer;
   color: white;
 }
 
-/* BACK BUTTON */
 .back-btn {
-  font-size: 18px;
+  font-size: 17px;
   cursor: pointer;
   color: white;
+  text-decoration: none;
+}
+
+.back-btn:hover {
+  color: #55d6c2;
 }
 
 /* LOGO */
@@ -71,7 +73,7 @@ body, html {
   object-fit: contain;
 }
 
-/* SIDEBAR MENU */
+/* SIDEBAR */
 .sidebar {
   position: fixed;
   left: -250px;
@@ -97,57 +99,184 @@ body, html {
   background: rgba(255,255,255,0.2);
 }
 
-/* MAIN SECTION */
+/* MAIN */
 .main {
   min-height: 100vh;
   background: url("images/banner3.jpeg") no-repeat center center/cover;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 80px 20px 20px; /* space for fixed header */
-  box-sizing: border-box;
+  padding: 90px 20px 30px;
+  position: relative;
 }
 
-/* CONTENT BOX */
+.main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+}
+
+/* CONTENT */
 .content-box {
-  background: rgba(240, 240, 240, 0.95); /* light gray */
-  color: #0000ff; /* blue text */
+  position: relative;
+  background: rgba(255,255,255,0.97);
+  color: #222;
   padding: 30px;
-  max-width: 800px;
+  max-width: 850px;
   width: 100%;
-  border-radius: 10px;
-  text-align: left;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
 }
 
 .content-box h2 {
-  margin-top: 0;
   text-align: center;
   font-size: 28px;
+  color: #075b78;
+  margin-bottom: 20px;
+}
+
+.content-box h3 {
+  font-size: 21px;
+  color: #075b78;
+  margin: 24px 0 12px;
 }
 
 .content-box p {
-  margin-bottom: 15px;
-  line-height: 1.6;
-  font-size: 18px;
+  margin-bottom: 14px;
+  line-height: 1.7;
+  font-size: 17px;
 }
 
-/* MOBILE RESPONSIVE */
+.content-box ul {
+  padding-left: 22px;
+  margin-bottom: 18px;
+}
+
+.content-box li {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+/* IMAGE SLIDER */
+.slider {
+  width: 100%;
+  max-width: 450px;
+  height: 270px;
+  margin: 0 auto 25px;
+  position: relative;
+  overflow: hidden;
+  background: #f5f5f5;
+  border-radius: 10px;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+/* DOWNLOAD CATALOGUE */
+.download-section {
+  background: #edf7f7;
+  padding: 25px 15px;
+  margin: 28px 0;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #c5e3e2;
+}
+
+.download-section h3 {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.download-section p {
+  font-size: 16px;
+}
+
+.download-btn {
+  display: inline-block;
+  background: #087e8b;
+  color: white;
+  padding: 14px 24px;
+  margin: 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.download-btn:hover {
+  background: #075b78;
+  transform: translateY(-2px);
+}
+
+/* CONTACT BUTTONS */
+.button-area {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.product-btn {
+  display: inline-block;
+  background: #075b78;
+  color: white;
+  padding: 12px 22px;
+  margin: 7px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.product-btn:hover {
+  background: #087e8b;
+}
+
+.small-note {
+  font-size: 14px !important;
+  color: #666;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* MOBILE */
 @media (max-width: 768px) {
+
   .main {
-    min-height: auto;
-    padding: 100px 15px 20px;
+    min-height: 100vh;
+    padding: 90px 15px 25px;
   }
 
   .content-box {
     max-width: 95%;
     padding: 20px;
-    font-size: 16px;
-    border-radius: 8px;
   }
 
   .content-box h2 {
     font-size: 24px;
+  }
+
+  .content-box h3 {
+    font-size: 19px;
+  }
+
+  .content-box p {
+    font-size: 16px;
+  }
+
+  .slider {
+    height: 210px;
   }
 
   .menu-btn {
@@ -155,7 +284,7 @@ body, html {
   }
 
   .back-btn {
-    font-size: 20px;
+    font-size: 15px;
   }
 
   .logo {
@@ -164,6 +293,7 @@ body, html {
 }
 
 @media (max-width: 480px) {
+
   .content-box h2 {
     font-size: 22px;
   }
@@ -171,7 +301,21 @@ body, html {
   .content-box p {
     font-size: 15px;
   }
+
+  .content-box li {
+    font-size: 15px;
+  }
+
+  .slider {
+    height: 180px;
+  }
+
+  .download-btn {
+    display: block;
+    margin: 10px auto;
+  }
 }
+
 </style>
 </head>
 
@@ -179,89 +323,235 @@ body, html {
 
 <!-- HEADER -->
 <div class="header">
+
   <div class="left-controls">
+
     <div class="menu-btn" onclick="toggleMenu()">☰</div>
-    <div class="back-btn" onclick="goBack()">← Back</div>
+
+    <a href="products.html" class="back-btn">
+      ← Back to Products
+    </a>
+
   </div>
 
   <div class="logo-container">
-    <img src="images/logo.png" class="logo" alt="Logo">
+    <a href="index.html">
+      <img src="images/logo.png"
+           class="logo"
+           alt="Chhavi Industries Logo">
+    </a>
   </div>
+
 </div>
 
 <!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
+
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="products.html">Products</a>
   <a href="industries.html">Industries</a>
   <a href="contact.html">Contact</a>
+
 </div>
 
 <!-- MAIN -->
 <div class="main">
-  <div class="content-box">
-    <h2>Solvent-Based Inks</h2>
 
-    <p>
-      Solvent-based inks are high-performance inks that use organic solvents 
-to carry pigments. These inks are known for their excellent adhesion, 
-durability, and resistance to water, chemicals, and fading. They are 
-ideal for printing on non-porous surfaces like plastics, metals, glass,
-and coated materials.
-</p>
-<p>
-✅Key Benefits:
-Durable & Long-Lasting: Resistant to water, UV light, and abrasion, 
-making prints highly durable.
-</p>
-<p>
-✅Excellent Adhesion: Works on a wide variety of surfaces, including 
-non-porous materials where water-based inks may fail.
-</p>
-<p>
-Vibrant & Sharp Colors: Produces strong, vivid colors with consistent 
-print quality.
-</p>
-<p>
-✅Fast Drying: Reduces production time and improves efficiency in 
-commercial printing.
-</p>
-<p>
-✅Versatile Applications: Suitable for industrial, packaging, and 
-specialty printing.
-</p>
-<p>
-✅Applications:
-Solvent-based inks are commonly used in:
-Flexible packaging and labels,Plastic, metal, and glass printing
-Industrial and commercial printing Outdoor signage and billboards.
-</p>
-<p>
-Why Choose Our Solvent-Based Inks:
-</p>
-<p>
-At Chhavi Industries, our solvent-based inks are engineered for 
-superior performance, reliability, and consistency. 
-They provide sharp, vibrant prints and excellent adhesion, 
-ensuring your products stand out while meeting industrial standards.
-    </p>
+<div class="content-box">
 
+  <h2>Polyamide-Based Solvent Inks</h2>
+
+  <!-- IMAGE SLIDER -->
+  <div class="slider">
+
+    <img src="images/POLY INK 2.jpeg"
+         class="slide active"
+         alt="Chhavi Poly Ink 1">
+
+    <img src="images/poly ink 4.jpeg"
+         class="slide"
+         alt="Chhavi Poly Ink 2">
+
+    <img src="images/poly ink 3.webp"
+         class="slide"
+         alt="Chhavi Poly Ink 3">
 
   </div>
+
+  <!-- INTRODUCTION -->
+  <p>
+    Chhavi Industries offers premium quality
+    Polyamide-Based Solvent Inks designed for
+    excellent adhesion, flexibility, strong colour
+    strength and superior finish.
+  </p>
+
+  <p>
+    Our Poly Inks are developed for printing on
+    suitable PP woven, BOPP, HDPE and other
+    synthetic substrates.
+  </p>
+
+  <!-- APPLICATIONS -->
+  <h3>Applications</h3>
+
+  <ul>
+    <li>PP Woven Sacks</li>
+    <li>BOPP Films</li>
+    <li>HDPE Films</li>
+    <li>Laminated Substrates</li>
+    <li>Flexible Packaging Materials</li>
+    <li>Other Suitable Synthetic Materials</li>
+  </ul>
+
+  <!-- BENEFITS -->
+  <h3>Key Benefits</h3>
+
+  <ul>
+    <li>
+      <b>Excellent Printability:</b>
+      Designed for excellent printability and colour strength.
+    </li>
+
+    <li>
+      <b>Strong Adhesion:</b>
+      High adhesion on suitable synthetic surfaces.
+    </li>
+
+    <li>
+      <b>Fast Drying:</b>
+      Fast drying and smudge-resistant performance.
+    </li>
+
+    <li>
+      <b>Superior Finish:</b>
+      Provides attractive and consistent print appearance.
+    </li>
+
+    <li>
+      <b>Flexible Performance:</b>
+      Suitable for flexible packaging applications.
+    </li>
+  </ul>
+
+  <!-- AVAILABLE COLOURS -->
+  <h3>Available Colours</h3>
+
+  <p>
+    Red, Yellow, Blue, Green, White, Black,
+    Orange, Coffee, Magenta and Cyan.
+    Specific colours are also available as per
+    customer requirements.
+  </p>
+
+  <!-- PACKING -->
+  <h3>Packing Details</h3>
+
+  <p>
+    Available packing size: 20 KG.
+    Other packing requirements can be discussed
+    according to customer needs.
+  </p>
+
+  <!-- WHY CHOOSE US -->
+  <h3>Why Choose Chhavi Industries?</h3>
+
+  <p>
+    At Chhavi Industries, we focus on delivering
+    quality printing inks with reliable performance
+    and consistent results.
+  </p>
+
+  <p>
+    Our Polyamide-Based Solvent Inks are designed
+    to meet the practical requirements of flexible
+    packaging and industrial printing applications.
+  </p>
+
+  <!-- DOWNLOAD CATALOGUE -->
+  <div class="download-section">
+
+    <h3>Poly Ink Product Catalogue</h3>
+
+    <p>
+      Want to know more about our Poly Ink range?
+      Download our product catalogue for complete
+      product details, available colours and applications.
+    </p>
+
+    <a href="Poly-Ink-Catalogue.pdf"
+       class="download-btn"
+       download="Chhavi-Poly-Ink-Catalogue.pdf">
+
+       &#8681; Download Catalogue PDF
+
+    </a>
+
+  </div>
+
+  <!-- CONTACT -->
+  <h3>Contact Us</h3>
+
+  <p>
+    Looking for high-performance Polyamide-Based
+    Solvent Inks for your printing requirements?
+    Contact Chhavi Industries for product details,
+    samples and business enquiries.
+  </p>
+
+  <div class="button-area">
+
+    <a href="contact.html" class="product-btn">
+      Contact Us
+    </a>
+
+    <a href="products.html" class="product-btn">
+      Back to Products
+    </a>
+
+  </div>
+
+  <p class="small-note">
+    Chhavi Industries | Quality Printing Ink Solutions
+  </p>
+
+</div>
 </div>
 
+<!-- JAVASCRIPT -->
 <script>
+
 /* MENU TOGGLE */
 function toggleMenu() {
+
   const sidebar = document.getElementById("sidebar");
-  sidebar.style.left = (sidebar.style.left === "0px") ? "-250px" : "0px";
+
+  sidebar.style.left =
+    (sidebar.style.left === "0px")
+    ? "-250px"
+    : "0px";
+
 }
 
-/* BACK BUTTON */
-function goBack() {
-  window.location.href = "products.html";
+/* AUTOMATIC IMAGE SLIDER */
+const slides = document.querySelectorAll(".slide");
+
+let currentSlide = 0;
+
+function changeSlide() {
+
+  slides[currentSlide].classList.remove("active");
+
+  currentSlide = (currentSlide + 1) % slides.length;
+
+  slides[currentSlide].classList.add("active");
+
 }
+
+/* CHANGE IMAGE EVERY 4 SECONDS */
+setInterval(changeSlide, 4000);
+
 </script>
 
 </body>
