@@ -212,3 +212,7 @@ form textarea{min-height:120px;resize:vertical}
 .catalogue p{color:var(--muted);font-size:.95rem;max-width:34em}
 @media (max-width:600px){.catalogue .btn{width:100%}.g-stage .slide{max-height:340px}}
 .two-col>aside{position:sticky;top:96px}@media(max-width:960px){.two-col>aside{position:static}}
+
+.faq details{border:1px solid #dbe3ec;border-radius:10px;padding:14px 18px;margin-bottom:10px;background:#fff}
+.faq summary{cursor:pointer;font-weight:700}
+.faq details p{margin:10px 0 0}
