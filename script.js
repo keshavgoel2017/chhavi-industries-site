@@ -1,3 +1,26 @@
+/* Google Analytics 4 — paste your Measurement ID below (looks like G-ABC123XYZ9) */
+(function () {
+  var GA_ID = 'G-V4VWM2XWMZ';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
+  var tag = document.createElement('script');
+  tag.async = true; tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(tag);
+  gtag('js', new Date()); gtag('config', GA_ID);
+  /* count WhatsApp, call and email clicks */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '', n = null;
+    if (h.indexOf('wa.me') > -1) n = 'whatsapp_click';
+    else if (h.indexOf('tel:') === 0) n = 'call_click';
+    else if (h.indexOf('mailto:') === 0) n = 'email_click';
+    else if (/\.pdf$/i.test(h)) n = 'catalogue_download';
+    if (n) gtag('event', n, { link_url: h, page_path: location.pathname });
+  });
+})();
+
 /* Chhavi Industries — shared behaviour */
 (function () {
   var toggle = document.querySelector('.menu-toggle');
@@ -74,6 +97,7 @@
         if (d && (d.success === true || d.success === 'true')) {
           status.style.color = '#1a8a3c';
           status.textContent = 'Thank you! Your enquiry has been sent. We will contact you shortly.';
+          if (window.gtag) gtag('event', 'generate_lead', { page_path: location.pathname });
           form.reset();
         } else { throw new Error('failed'); }
       }).catch(function () {
