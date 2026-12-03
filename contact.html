@@ -75,18 +75,23 @@
     </div>
     <div class="panel reveal">
       <h2 style="font-size:1.5rem;margin-bottom:4px">Request a quote</h2>
-      <p style="color:var(--muted);font-size:.95rem">Fill in the details and send them on WhatsApp or by email.</p>
-      <form id="enquiry-form" novalidate>
+      <p style="color:var(--muted);font-size:.95rem">Fill in the details and press Submit. Our team will contact you shortly.</p>
+      <form id="enquiry-form" action="https://formsubmit.co/info@chhaviindustries.com" method="POST" novalidate>
         <label for="name">Your name *</label><input id="name" name="name" required autocomplete="name">
         <label for="company">Company</label><input id="company" name="company" autocomplete="organization">
         <label for="phone">Phone *</label><input id="phone" name="phone" type="tel" required autocomplete="tel">
+        <label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="email">
         <label for="product">Product / application</label><select id="product" name="product"><option value="Water-Based Inks – General">Water-Based Inks – General</option><option value="PP Non-Woven Bag Printing Ink">PP Non-Woven Bag Printing Ink</option><option value="Corrugated Box Printing Ink">Corrugated Box Printing Ink</option><option value="Paper Cup Printing Ink">Paper Cup Printing Ink</option><option value="Tissue Paper Printing Ink">Tissue Paper Printing Ink</option><option value="Tape Printing Ink">Tape Printing Ink</option><option value="Paper Bag Printing Ink">Paper Bag Printing Ink</option><option value="Pigment Paste">Pigment Paste</option><option value="Solvent-Based Inks (Poly Ink)">Solvent-Based Inks (Poly Ink)</option><option value="Reducer">Reducer</option><option value="Solvents">Solvents</option><option value="Plaster">Plaster</option><option value="Custom formulation">Custom formulation</option><option value="Other">Other</option></select>
         <label for="process">Printing process / substrate</label><input id="process" name="process" placeholder="e.g. Flexo on kraft liner">
         <label for="message">Message</label><textarea id="message" name="message" placeholder="Colours, monthly quantity, any special requirement"></textarea>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <input type="hidden" name="_subject" value="New website enquiry – Chhavi Industries">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
         <div class="form-actions">
-          <button type="button" id="send-wa" class="btn btn-wa">Send on WhatsApp</button>
-          <button type="button" id="send-mail" class="btn btn-outline">Send by Email</button>
+          <button type="submit" id="submit-enquiry" class="btn btn-primary">Submit Enquiry</button>
         </div>
+        <p id="form-status" role="status" aria-live="polite" style="margin-top:14px;font-weight:600"></p>
       </form>
     </div>
   </div>

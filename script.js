@@ -57,15 +57,30 @@
       }
       return true;
     };
-    document.getElementById('send-wa').addEventListener('click', function () {
+    var status = document.getElementById('form-status');
+    var btn = document.getElementById('submit-enquiry');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
       if (!valid()) return;
-      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(build()), '_blank', 'noopener');
+      if (form.elements['_honey'] && form.elements['_honey'].value) return;
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      status.style.color = ''; status.textContent = '';
+      fetch('https://formsubmit.co/ajax/' + MAIL, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d && (d.success === true || d.success === 'true')) {
+          status.style.color = '#1a8a3c';
+          status.textContent = 'Thank you! Your enquiry has been sent. We will contact you shortly.';
+          form.reset();
+        } else { throw new Error('failed'); }
+      }).catch(function () {
+        status.style.color = '#c0392b';
+        status.textContent = 'Sorry, could not send. Please use WhatsApp or call +91 85720 25077.';
+      }).then(function () { btn.disabled = false; btn.textContent = label; });
     });
-    document.getElementById('send-mail').addEventListener('click', function () {
-      if (!valid()) return;
-      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Ink enquiry – ' + form.elements['product'].value) + '&body=' + encodeURIComponent(build());
-    });
-    form.addEventListener('submit', function (e) { e.preventDefault(); });
   }
 })();
 
