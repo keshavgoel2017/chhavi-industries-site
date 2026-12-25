@@ -51,7 +51,7 @@
   /* enquiry form -> WhatsApp / email (no backend needed) */
   var form = document.getElementById('enquiry-form');
   if (form) {
-    var WA = '918572025077', MAIL = 'info@chhaviindustries.com';
+    var WA = '919253005701', MAIL = 'info@chhaviindustries.com';
     var params = new URLSearchParams(location.search);
     if (params.get('product')) {
       var sel = form.elements['product'];
@@ -102,7 +102,7 @@
         } else { throw new Error('failed'); }
       }).catch(function () {
         status.style.color = '#c0392b';
-        status.textContent = 'Sorry, could not send. Please use WhatsApp or call +91 85720 25077.';
+        status.textContent = 'Sorry, could not send. Please use WhatsApp or call +91 92530 05701.';
       }).then(function () { btn.disabled = false; btn.textContent = label; });
     });
   }
